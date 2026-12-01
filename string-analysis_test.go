@@ -86,6 +86,11 @@ func TestStringsSimilarity(t *testing.T) {
 		{"LCS : jellyfish/smellyfish", args{"jellyfish", "smellyfish", Lcs}, 0.7, false},
 		{"Lcs : こにんち/こんにちは", args{"こにんち", "こんにちは", Lcs}, 0.4, false}, // "Hello" in Japanese
 		{"Lcs : 🙂😄🙂😄/😄🙂😄🙂", args{"🙂😄🙂😄", "😄🙂😄🙂", Lcs}, 0.5, false},
+		// The LCS edit distance (insert/delete only) can exceed the longer
+		// string length for weakly matching inputs, so the similarity index
+		// must stay clamped to [0..1] instead of going negative.
+		{"LCS : abc/xyz (no common subsequence)", args{"abc", "xyz", Lcs}, 0.0, false},
+		{"LCS : hello/world (weak match)", args{"hello", "world", Lcs}, 0.0, false},
 
 		// Hamming method
 		{"Hamming : First arg empty", args{"", "abcde", Hamming}, 0.0, true},

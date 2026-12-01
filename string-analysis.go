@@ -66,10 +66,20 @@ func matchingIndex(str1 string, str2 string, distance int) float32 {
 	runeStr1 := []rune(str1)
 	runeStr2 := []rune(str2)
 	// Compare rune arrays length and make a matching percentage between them
+	var index float32
 	if len(runeStr1) >= len(runeStr2) {
-		return float32(len(runeStr1)-distance) / float32(len(runeStr1))
+		index = float32(len(runeStr1)-distance) / float32(len(runeStr1))
+	} else {
+		index = float32(len(runeStr2)-distance) / float32(len(runeStr2))
 	}
-	return float32(len(runeStr2)-distance) / float32(len(runeStr2))
+	// The LCS-based edit distance only allows insertions and deletions, so it
+	// can exceed the length of the longer string (up to len(str1)+len(str2))
+	// and would otherwise yield a negative index, breaking the documented
+	// [0..1] range. Clamp it so every algorithm stays within range.
+	if index < 0 {
+		return 0
+	}
+	return index
 }
 
 // FuzzySearch realize an approximate search on a string list and return the closest one compared
