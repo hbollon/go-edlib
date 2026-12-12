@@ -59,5 +59,13 @@ func QgramSimilarity(str1, str2 string, splitLength int) float32 {
 	for _, i := range splittedStr2 {
 		totalShingles += i
 	}
+	// Strings shorter than the split length have no shingle to compare, and
+	// dividing by zero would return NaN: fall back to an exact comparison
+	if totalShingles == 0 {
+		if str1 == str2 {
+			return 1
+		}
+		return 0
+	}
 	return 1 - (res / float32(totalShingles))
 }

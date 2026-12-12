@@ -178,6 +178,10 @@ func TestStringsSimilarity(t *testing.T) {
 		// Qgram method
 		{"Qgram: First arg empty", args{"", "abcde", Qgram}, 0.0, false},
 		{"Qgram : Second arg empty", args{"abcde", "", Qgram}, 0.0, false},
+		{"Qgram : Both args empty", args{"", "", Qgram}, 1.0, false},
+		{"Qgram : Same args shorter than split length", args{"a", "a", Qgram}, 1.0, false},
+		{"Qgram : Different args shorter than split length", args{"a", "b", Qgram}, 0.0, false},
+		{"Qgram : One arg shorter than split length", args{"a", "", Qgram}, 0.0, false},
 		{"Qgram : Same args", args{"abcde", "abcde", Qgram}, 1.0, false},
 		{"Qgram : No characters match", args{"abcd", "effgghh", Qgram}, 0.0, false},
 		{"Qgram : Repeated shingles", args{"aaaaaa", "aaa", Qgram}, 0.57142854, false},
