@@ -32,3 +32,13 @@ func ShingleSlice(s string, k int) []string {
 	}
 	return out
 }
+
+// Return 1 if both strings are equal and 0 otherwise. Used when a similarity
+// index can't be computed because there is nothing to compare, such as a
+// string shorter than the shingle length.
+func exactSimilarity(str1, str2 string) float32 {
+	if str1 == str2 {
+		return 1
+	}
+	return 0
+}

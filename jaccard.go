@@ -23,6 +23,10 @@ func JaccardSimilarity(str1, str2 string, splitLength int) float32 {
 		splittedStr1 = ShingleSlice(str1, splitLength)
 		splittedStr2 = ShingleSlice(str2, splitLength)
 	}
+	// Strings shorter than the split length have no shingle to compare
+	if len(splittedStr1) == 0 || len(splittedStr2) == 0 {
+		return exactSimilarity(str1, str2)
+	}
 
 	// Create union keywords slice between input strings
 	unionStr := union(splittedStr1, splittedStr2)

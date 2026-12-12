@@ -23,6 +23,11 @@ func TestSorensenDiceCoefficient(t *testing.T) {
 		{"SorensenDiceCoefficient 6", args{"love horror movies", "Lights out horror movie", 2}, 0.6111111},
 		{"SorensenDiceCoefficient 7", args{"私の名前はジョンです", "私の名前はジョン・ドゥです", 2}, 0.7619048},
 		{"SorensenDiceCoefficient 8", args{"🙂😄🙂😄 😄🙂😄", "🙂😄🙂😄 😄🙂😄 🙂😄🙂", 2}, 0.8888889},
+		{"SorensenDiceCoefficient same args shorter than shingle", args{"a", "a", 2}, 1.0},
+		{"SorensenDiceCoefficient different args shorter than shingle", args{"a", "b", 2}, 0.0},
+		{"SorensenDiceCoefficient one arg shorter than shingle", args{"a", "", 2}, 0.0},
+		{"SorensenDiceCoefficient same args with zero split length", args{"abc", "abc", 0}, 1.0},
+		{"SorensenDiceCoefficient different args with zero split length", args{"abc", "abd", 0}, 0.0},
 	}
 
 	for _, tt := range tests {
