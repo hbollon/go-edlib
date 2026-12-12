@@ -6,6 +6,8 @@ import (
 	"github.com/hbollon/go-edlib/internal/orderedmap"
 )
 
+var errNegativeQuantity = errors.New("quantity must not be negative")
+
 // Algorithm is an Integer type used to identify edit distance algorithms
 type Algorithm uint8
 
@@ -124,7 +126,13 @@ func FuzzySearchThreshold(str string, strList []string, minSim float32, algo Alg
 // to the string input sorted by similarity with the base string.
 // Takes the a quantity parameter to define the number of output strings desired
 // (For example 3 in the case of the Google Keyboard word suggestion).
+// Returns an empty set if quantity is 0 and an error if it is negative.
 func FuzzySearchSet(str string, strList []string, quantity int, algo Algorithm) ([]string, error) {
+	if quantity < 0 {
+		return nil, errNegativeQuantity
+	} else if quantity == 0 {
+		return []string{}, nil
+	}
 	sortedMap := make(orderedmap.OrderedMap, quantity)
 	for _, strToCmp := range strList {
 		sim, err := StringsSimilarity(str, strToCmp, algo)
@@ -147,7 +155,13 @@ func FuzzySearchSet(str string, strList []string, quantity int, algo Algorithm) 
 // Takes the a quantity parameter to define the number of output strings desired
 // (For example 3 in the case of the Google Keyboard word suggestion).
 // Takes also a threshold parameter for similarity with base string.
+// Returns an empty set if quantity is 0 and an error if it is negative.
 func FuzzySearchSetThreshold(str string, strList []string, quantity int, minSim float32, algo Algorithm) ([]string, error) {
+	if quantity < 0 {
+		return nil, errNegativeQuantity
+	} else if quantity == 0 {
+		return []string{}, nil
+	}
 	sortedMap := make(orderedmap.OrderedMap, quantity)
 	for _, strToCmp := range strList {
 		sim, err := StringsSimilarity(str, strToCmp, algo)

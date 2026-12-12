@@ -298,6 +298,8 @@ func TestFuzzySearchSet(t *testing.T) {
 	}{
 		{"FuzzySearch 'testing'", args{"testnig", strList, 3, Levenshtein}, []string{"testing", "test", "tester"}, false},
 		{"FuzzySearch 'testing' err", args{"testnig", strList, 3, Hamming}, nil, true},
+		{"FuzzySearchSet zero quantity", args{"testnig", strList, 0, Levenshtein}, []string{}, false},
+		{"FuzzySearchSet negative quantity", args{"testnig", strList, -1, Levenshtein}, nil, true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -330,6 +332,8 @@ func TestFuzzySearchSetThreshold(t *testing.T) {
 		{"FuzzySearch 'testing'", args{"testnig", strList, 3, 0.7, Levenshtein}, []string{"testing", "", ""}, false},
 		{"FuzzySearch 'testing'", args{"testnig", strList, 3, 0.5, Levenshtein}, []string{"testing", "test", "tester"}, false},
 		{"FuzzySearch 'testing' err", args{"testnig", strList, 3, 0.7, Hamming}, nil, true},
+		{"FuzzySearchSetThreshold zero quantity", args{"testnig", strList, 0, 0.5, Levenshtein}, []string{}, false},
+		{"FuzzySearchSetThreshold negative quantity", args{"testnig", strList, -1, 0.5, Levenshtein}, nil, true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
