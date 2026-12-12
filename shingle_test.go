@@ -2,6 +2,7 @@ package edlib
 
 import (
 	"reflect"
+	"slices"
 	"testing"
 )
 
@@ -22,6 +23,7 @@ func TestShingle(t *testing.T) {
 		{"shingle 4", args{"🙂😄🙂😄 😄🙂😄", 2}, map[string]int{" 😄": 1, "😄 ": 1, "😄🙂": 2, "🙂😄": 3}},
 		{"shingle 5", args{"", 100}, make(map[string]int)},
 		{"shingle 6", args{"hello", 0}, make(map[string]int)},
+		{"shingle negative k", args{"hello", -1}, make(map[string]int)},
 		{"shingle 7", args{"四畳半神話大系", 7}, map[string]int{"四畳半神話大系": 1}},
 	}
 
@@ -31,6 +33,52 @@ func TestShingle(t *testing.T) {
 			eq := reflect.DeepEqual(got, tt.want)
 			if !eq {
 				t.Errorf("Shingle() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestShingleSlice(t *testing.T) {
+	type args struct {
+		str string
+		k   int
+	}
+	tests := []struct {
+		name string
+		args args
+		want []string
+	}{
+		{"shingle slice", args{"aab", 2}, []string{"aa", "ab"}},
+		{"shingle slice empty string", args{"", 2}, nil},
+		{"shingle slice zero k", args{"hello", 0}, nil},
+		{"shingle slice negative k", args{"hello", -1}, nil},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := ShingleSlice(tt.args.str, tt.args.k)
+			slices.Sort(got)
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("ShingleSlice() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestShingleSimilarityNegativeSplitLength(t *testing.T) {
+	similarities := map[string]func(str1, str2 string, splitLength int) float32{
+		"Jaccard":      JaccardSimilarity,
+		"Cosine":       CosineSimilarity,
+		"SorensenDice": SorensenDiceCoefficient,
+		"Qgram":        QgramSimilarity,
+	}
+	for name, similarity := range similarities {
+		t.Run(name, func(t *testing.T) {
+			if got := similarity("abc", "abc", -1); got != 1 {
+				t.Errorf("%s(abc, abc, -1) = %v, want 1", name, got)
+			}
+			if got := similarity("abc", "abd", -1); got != 0 {
+				t.Errorf("%s(abc, abd, -1) = %v, want 0", name, got)
 			}
 		})
 	}
