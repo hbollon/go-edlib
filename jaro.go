@@ -12,10 +12,10 @@ func JaroSimilarity(str1, str2 string) float32 {
 	// Get and store length of these strings
 	runeStr1len := len(runeStr1)
 	runeStr2len := len(runeStr2)
-	if runeStr1len == 0 || runeStr2len == 0 {
-		return 0.0
-	} else if slices.Equal(runeStr1, runeStr2) {
+	if slices.Equal(runeStr1, runeStr2) {
 		return 1.0
+	} else if runeStr1len == 0 || runeStr2len == 0 {
+		return 0.0
 	}
 
 	var match int

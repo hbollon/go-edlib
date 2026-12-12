@@ -17,7 +17,7 @@ func TestSorensenDiceCoefficient(t *testing.T) {
 	}{
 		{"SorensenDiceCoefficient 1", args{"night", "nacht", 2}, 0.25},
 		{"SorensenDiceCoefficient 2", args{"Radiohead", "Radiohead", 2}, 1.0},
-		{"SorensenDiceCoefficient 3", args{"", "", 2}, 0.0},
+		{"SorensenDiceCoefficient 3", args{"", "", 2}, 1.0},
 		{"SorensenDiceCoefficient 4", args{"Radiohead", "Carly Rae Jepsen", 2}, 0.09090909},
 		{"SorensenDiceCoefficient 5", args{"I love horror movies", "Lights out is a horror movie", 2}, 0.52380955},
 		{"SorensenDiceCoefficient 6", args{"love horror movies", "Lights out horror movie", 2}, 0.6111111},

@@ -111,6 +111,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// Jaro method
 		{"Jaro : First arg empty", args{"", "abcde", Jaro}, 0.0, false},
 		{"Jaro : Second arg empty", args{"abcde", "", Jaro}, 0.0, false},
+		{"Jaro : Both args empty", args{"", "", Jaro}, 1.0, false},
 		{"Jaro : Same args", args{"abcde", "abcde", Jaro}, 1.0, false},
 		{"Jaro : No characters match", args{"abcd", "effgghh", Jaro}, 0.0, false},
 		{"Jaro : CRATE/TRACE", args{"CRATE", "TRACE", Jaro}, 0.73333335, false},
@@ -124,6 +125,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// JaroWinkler method
 		{"JaroWinkler : First arg empty", args{"", "abcde", JaroWinkler}, 0.0, false},
 		{"JaroWinkler : Second arg empty", args{"abcde", "", JaroWinkler}, 0.0, false},
+		{"JaroWinkler : Both args empty", args{"", "", JaroWinkler}, 1.0, false},
 		{"JaroWinkler : Same args", args{"abcde", "abcde", JaroWinkler}, 1.0, false},
 		{"JaroWinkler : No characters match", args{"abcd", "effgghh", JaroWinkler}, 0.0, false},
 		{"JaroWinkler : CRATE/TRACE", args{"CRATE", "TRACE", JaroWinkler}, 0.73333335, false},
@@ -137,6 +139,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// Cosine method
 		{"Cosine : First arg empty", args{"", "abcde", Cosine}, 0.0, false},
 		{"Cosine : Second arg empty", args{"abcde", "", Cosine}, 0.0, false},
+		{"Cosine : Both args empty", args{"", "", Cosine}, 1.0, false},
 		{"Cosine : Same args", args{"abcde", "abcde", Cosine}, 1.0, false},
 		{"Cosine : No characters match", args{"abcd", "effgghh", Cosine}, 0.0, false},
 		{"Cosine : CRATE/TRACE", args{"CRATE", "TRACE", Cosine}, 0.25, false},
@@ -149,6 +152,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// Jaccard method
 		{"Jaccard : First arg empty", args{"", "abcde", Jaccard}, 0.0, false},
 		{"Jaccard : Second arg empty", args{"abcde", "", Jaccard}, 0.0, false},
+		{"Jaccard : Both args empty", args{"", "", Jaccard}, 1.0, false},
 		{"Jaccard : Same args", args{"abcde", "abcde", Jaccard}, 1.0, false},
 		{"Jaccard : No characters match", args{"abcd", "effgghh", Jaccard}, 0.0, false},
 		{"Jaccard : CRATE/TRACE", args{"CRATE", "TRACE", Jaccard}, 0.14285715, false},
@@ -163,6 +167,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// SorensenDice method
 		{"SorensenDice : First arg empty", args{"", "abcde", SorensenDice}, 0.0, false},
 		{"SorensenDice : Second arg empty", args{"abcde", "", SorensenDice}, 0.0, false},
+		{"SorensenDice : Both args empty", args{"", "", SorensenDice}, 1.0, false},
 		{"SorensenDice : Same args", args{"abcde", "abcde", SorensenDice}, 1.0, false},
 		{"SorensenDice : No characters match", args{"abcd", "effgghh", SorensenDice}, 0.0, false},
 		{"SorensenDice : CRATE/TRACE", args{"CRATE", "TRACE", SorensenDice}, 0.25, false},
@@ -170,7 +175,7 @@ func TestStringsSimilarity(t *testing.T) {
 		{"SorensenDice : DIXON/DICKSONX", args{"DIXON", "DICKSONX", SorensenDice}, 0.36363637, false},
 		{"SorensenDice Sentence 1", args{"night", "nacht", SorensenDice}, 0.25, false},
 		{"SorensenDice Sentence 2", args{"Radiohead", "Radiohead", SorensenDice}, 1.0, false},
-		{"SorensenDice Sentence 3", args{"", "", SorensenDice}, 0.0, false},
+		{"SorensenDice Sentence 3", args{"", "", SorensenDice}, 1.0, false},
 		{"SorensenDice Sentence 4", args{"Radiohead", "Carly Rae Jepsen", SorensenDice}, 0.09090909, false},
 		{"SorensenDice Sentence 5", args{"I love horror movies", "Lights out is a horror movie", SorensenDice}, 0.52380955, false},
 		{"SorensenDice Sentence 6", args{"love horror movies", "Lights out horror movie", SorensenDice}, 0.6111111, false},

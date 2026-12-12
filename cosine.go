@@ -12,7 +12,7 @@ import (
 // (if zero split string on whitespaces) and return an index.
 func CosineSimilarity(str1, str2 string, splitLength int) float32 {
 	if str1 == "" || str2 == "" {
-		return 0
+		return exactSimilarity(str1, str2)
 	}
 
 	// Split string before rune conversion for cosine calculation

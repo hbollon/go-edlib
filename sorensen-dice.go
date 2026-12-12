@@ -3,9 +3,6 @@ package edlib
 // SorensenDiceCoefficient computes the Sorensen-Dice coefficient between two strings
 // Takes two strings as parameters, a split length which defines the k-gram shingle length
 func SorensenDiceCoefficient(str1, str2 string, splitLength int) float32 {
-	if str1 == "" && str2 == "" {
-		return 0
-	}
 	shingle1 := Shingle(str1, splitLength)
 	shingle2 := Shingle(str2, splitLength)
 	// Strings shorter than the split length have no shingle to compare
