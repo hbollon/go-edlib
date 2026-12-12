@@ -34,6 +34,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// Levenshtein method
 		{"Levenshtein : First arg empty", args{"", "abcde", Levenshtein}, 0.0, false},
 		{"Levenshtein : Second arg empty", args{"abcde", "", Levenshtein}, 0.0, false},
+		{"Levenshtein : Both args empty", args{"", "", Levenshtein}, 1.0, false},
 		{"Levenshtein : Same args", args{"abcde", "abcde", Levenshtein}, 1.0, false},
 		{"Levenshtein : No characters match", args{"abcd", "effgghh", Levenshtein}, 0.0, false},
 		{"Levenshtein : CRATE/TRACE", args{"CRATE", "TRACE", Levenshtein}, 0.6, false},
@@ -48,6 +49,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// DamerauLevenshtein method
 		{"DamerauLevenshtein : First arg empty", args{"", "abcde", DamerauLevenshtein}, 0.0, false},
 		{"DamerauLevenshtein : Second arg empty", args{"abcde", "", DamerauLevenshtein}, 0.0, false},
+		{"DamerauLevenshtein : Both args empty", args{"", "", DamerauLevenshtein}, 1.0, false},
 		{"DamerauLevenshtein : Same args", args{"abcde", "abcde", DamerauLevenshtein}, 1.0, false},
 		{"DamerauLevenshtein : No characters match", args{"abcd", "effgghh", DamerauLevenshtein}, 0.0, false},
 		{"DamerauLevenshtein : ab/aaa", args{"ab", "aaa", DamerauLevenshtein}, 0.33333334, false},
@@ -62,6 +64,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// OSADamerauLevenshtein method
 		{"OSADamerauLevenshtein : First arg empty", args{"", "abcde", OSADamerauLevenshtein}, 0.0, false},
 		{"OSADamerauLevenshtein : Second arg empty", args{"abcde", "", OSADamerauLevenshtein}, 0.0, false},
+		{"OSADamerauLevenshtein : Both args empty", args{"", "", OSADamerauLevenshtein}, 1.0, false},
 		{"OSADamerauLevenshtein : Same args", args{"abcde", "abcde", OSADamerauLevenshtein}, 1.0, false},
 		{"OSADamerauLevenshtein : No characters match", args{"abcd", "effgghh", OSADamerauLevenshtein}, 0.0, false},
 		{"OSADamerauLevenshtein : ab/aaa", args{"ab", "aaa", OSADamerauLevenshtein}, 0.33333334, false},
@@ -76,6 +79,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// Lcs method
 		{"LCS : First arg empty", args{"", "abcde", Lcs}, 0.0, false},
 		{"LCS : Second arg empty", args{"abcde", "", Lcs}, 0.0, false},
+		{"LCS : Both args empty", args{"", "", Lcs}, 1.0, false},
 		{"LCS : Same args", args{"abcde", "abcde", Lcs}, 1.0, false},
 		{"LCS : ABCDGH/AEDFHR", args{"ABCDGH", "AEDFHR", Lcs}, 0.0, false},
 		{"LCS : AGGTAB/GXTXAYB", args{"AGGTAB", "GXTXAYB", Lcs}, 0.2857143, false},
@@ -90,6 +94,7 @@ func TestStringsSimilarity(t *testing.T) {
 		// Hamming method
 		{"Hamming : First arg empty", args{"", "abcde", Hamming}, 0.0, true},
 		{"Hamming : Second arg empty", args{"abcde", "", Hamming}, 0.0, true},
+		{"Hamming : Both args empty", args{"", "", Hamming}, 1.0, false},
 		{"Hamming : Same args", args{"abcde", "abcde", Hamming}, 1.0, false},
 		{"Hamming : No characters match", args{"abcd", "effgghh", Hamming}, 0.0, true},
 		{"Hamming : aa/aa", args{"aa", "aa", Hamming}, 1.0, false},
