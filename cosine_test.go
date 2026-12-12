@@ -60,6 +60,9 @@ func TestCosineShingleSimilarity(t *testing.T) {
 		{"Cosine shingle sim 3", args{"love horror movies", "Lights out horror movie"}, 0.61977977},
 		{"Cosine shingle sim 4", args{"私の名前はジョンです", "私の名前はジョン・ドゥです"}, 0.76980036},
 		{"Cosine shingle sim 5", args{"🙂😄🙂😄 😄🙂😄", "🙂😄🙂😄 😄🙂😄 🙂😄🙂"}, 0.8944272},
+		{"Cosine shingle sim shorter than shingle 1", args{"a", "a"}, 1.0},
+		{"Cosine shingle sim shorter than shingle 2", args{"a", "b"}, 0.0},
+		{"Cosine shingle sim shorter than shingle 3", args{"ab", "a"}, 0.0},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

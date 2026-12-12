@@ -186,9 +186,9 @@ func TestStringsSimilarity(t *testing.T) {
 		{"Qgram Sentence 5", args{"love horror movies", "Lights out horror movie", Qgram}, 0.6153846, false},
 		{"Qgram Sentence 6", args{"私の名前はジョンです", "私の名前はジョン・ドゥです", Qgram}, 0.7619048, false},
 		{"Qgram Sentence 7", args{"🙂😄🙂😄 😄🙂😄", "🙂😄🙂😄 😄🙂😄 🙂😄🙂", Qgram}, 0.7777778, false},
-
-		// TODO: Must refactor compare method to handle NaN values
-		// {"Qgram Sentence 8", args{"", "", Qgram}, float32(math.NaN()), false},
+		{"Qgram Sentence 8", args{"", "", Qgram}, 0.0, false},
+		{"Qgram : Same args shorter than shingle", args{"a", "a", Qgram}, 1.0, false},
+		{"Qgram : Args shorter than shingle", args{"a", "b", Qgram}, 0.0, false},
 
 		// Illegal argument error
 		{"Undefined integer value for method", args{"abc", "abcde", 42}, 0.0, true},
@@ -222,6 +222,7 @@ func TestFuzzySearch(t *testing.T) {
 		{"FuzzySearch 'testing'", args{"testnig", strList, Levenshtein}, "testing", false},
 		{"FuzzySearch 'testing'", args{"test", strList, Levenshtein}, "test", false},
 		{"FuzzySearch 'testing' err", args{"testnig", strList, Hamming}, "", true},
+		{"FuzzySearch shorter than shingle", args{"a", []string{"b", "a"}, Jaccard}, "a", false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

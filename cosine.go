@@ -26,6 +26,9 @@ func CosineSimilarity(str1, str2 string, splitLength int) float32 {
 		splittedStr1 = ShingleSlice(str1, splitLength)
 		splittedStr2 = ShingleSlice(str2, splitLength)
 	}
+	if len(splittedStr1) == 0 || len(splittedStr2) == 0 {
+		return noShinglesSimilarity(str1, str2)
+	}
 
 	// Conversion of plitted string into rune array
 	runeStr1 := make([][]rune, len(splittedStr1))

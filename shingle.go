@@ -32,3 +32,13 @@ func ShingleSlice(s string, k int) []string {
 	}
 	return out
 }
+
+// noShinglesSimilarity returns the similarity index of two strings when at least one of them
+// has no shingles, for example because it is shorter than the split length.
+// No shingle is shared, so the index is 0, unless the strings are equal and not empty.
+func noShinglesSimilarity(str1, str2 string) float32 {
+	if str1 != "" && str1 == str2 {
+		return 1
+	}
+	return 0
+}

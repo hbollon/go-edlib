@@ -51,6 +51,9 @@ func QgramDistanceCustomNgram(splittedStr1, splittedStr2 map[string]int) int {
 func QgramSimilarity(str1, str2 string, splitLength int) float32 {
 	splittedStr1 := Shingle(str1, splitLength)
 	splittedStr2 := Shingle(str2, splitLength)
+	if len(splittedStr1) == 0 || len(splittedStr2) == 0 {
+		return noShinglesSimilarity(str1, str2)
+	}
 	res := float32(QgramDistanceCustomNgram(splittedStr1, splittedStr2))
 	totalShingles := 0
 	for _, i := range splittedStr1 {

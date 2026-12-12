@@ -8,6 +8,9 @@ func SorensenDiceCoefficient(str1, str2 string, splitLength int) float32 {
 	}
 	shingle1 := Shingle(str1, splitLength)
 	shingle2 := Shingle(str2, splitLength)
+	if len(shingle1) == 0 || len(shingle2) == 0 {
+		return noShinglesSimilarity(str1, str2)
+	}
 
 	intersection := float32(0)
 	for i := range shingle1 {
