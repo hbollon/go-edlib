@@ -4,6 +4,7 @@ import (
 	"errors"
 	"maps"
 	"slices"
+	"unicode/utf8"
 )
 
 // LCS takes two strings and compute their LCS(Longuest Common Subsequence)
@@ -174,4 +175,19 @@ func LCSEditDistance(str1, str2 string) int {
 
 	lcs := LCS(str1, str2)
 	return (len(runeStr1) - lcs) + (len(runeStr2) - lcs)
+}
+
+// LCSSimilarity returns a similarity index between 0 and 1 computed from the LCS
+// edit distance of two strings, which is 2*LCS/(len(str1)+len(str2)) with lengths
+// counted in runes. Two empty strings are identical and return 1.
+func LCSSimilarity(str1, str2 string) float32 {
+	// The LCS edit distance only allows insertions and deletions, so it is
+	// bounded by the sum of both lengths rather than by the longer one
+	totalLen := utf8.RuneCountInString(str1) + utf8.RuneCountInString(str2)
+	// Two empty strings are identical, and dividing by their zero length
+	// would return NaN
+	if totalLen == 0 {
+		return 1
+	}
+	return float32(totalLen-LCSEditDistance(str1, str2)) / float32(totalLen)
 }

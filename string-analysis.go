@@ -36,7 +36,7 @@ func StringsSimilarity(str1 string, str2 string, algo Algorithm) (float32, error
 	case OSADamerauLevenshtein:
 		return matchingIndex(str1, str2, OSADamerauLevenshteinDistance(str1, str2)), nil
 	case Lcs:
-		return matchingIndex(str1, str2, LCSEditDistance(str1, str2)), nil
+		return LCSSimilarity(str1, str2), nil
 	case Hamming:
 		distance, err := HammingDistance(str1, str2)
 		if err == nil {

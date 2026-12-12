@@ -171,3 +171,32 @@ func TestLCSEditDistance(t *testing.T) {
 		})
 	}
 }
+
+func TestLCSSimilarity(t *testing.T) {
+	type args struct {
+		str1 string
+		str2 string
+	}
+	tests := []struct {
+		name string
+		args args
+		want float32
+	}{
+		{"empty/empty", args{"", ""}, 1},
+		{"AB/empty", args{"AB", ""}, 0},
+		{"empty/AB", args{"", "AB"}, 0},
+		{"AB/AB", args{"AB", "AB"}, 1},
+		{"No characters match", args{"abc", "xyz"}, 0},
+		{"hello/world", args{"hello", "world"}, 0.2},
+		{"jellyfish/smellyfish", args{"jellyfish", "smellyfish"}, 0.84210527},
+		// multi-byte runes: lengths must be counted in runes, not bytes
+		{"cafe-accent/cafe", args{"café", "cafe"}, 0.75},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := LCSSimilarity(tt.args.str1, tt.args.str2); got != tt.want {
+				t.Errorf("LCSSimilarity() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}

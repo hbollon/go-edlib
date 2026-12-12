@@ -81,15 +81,17 @@ func TestStringsSimilarity(t *testing.T) {
 		{"LCS : Second arg empty", args{"abcde", "", Lcs}, 0.0, false},
 		{"LCS : Both args empty", args{"", "", Lcs}, 1.0, false},
 		{"LCS : Same args", args{"abcde", "abcde", Lcs}, 1.0, false},
-		{"LCS : ABCDGH/AEDFHR", args{"ABCDGH", "AEDFHR", Lcs}, 0.0, false},
-		{"LCS : AGGTAB/GXTXAYB", args{"AGGTAB", "GXTXAYB", Lcs}, 0.2857143, false},
-		{"LCS : XMJYAUZ/MZJAWXU", args{"XMJYAUZ", "MZJAWXU", Lcs}, 0.14285715, false},
-		{"LCS : CRATE/TRACE", args{"CRATE", "TRACE", Lcs}, 0.2, false},
-		{"LCS : MARTHA/MARHTA", args{"MARTHA", "MARHTA", Lcs}, 0.6666667, false},
-		{"LCS : DIXON/DICKSONX", args{"DIXON", "DICKSONX", Lcs}, 0.375, false},
-		{"LCS : jellyfish/smellyfish", args{"jellyfish", "smellyfish", Lcs}, 0.7, false},
-		{"Lcs : こにんち/こんにちは", args{"こにんち", "こんにちは", Lcs}, 0.4, false}, // "Hello" in Japanese
-		{"Lcs : 🙂😄🙂😄/😄🙂😄🙂", args{"🙂😄🙂😄", "😄🙂😄🙂", Lcs}, 0.5, false},
+		{"LCS : ABCDGH/AEDFHR", args{"ABCDGH", "AEDFHR", Lcs}, 0.5, false},
+		{"LCS : AGGTAB/GXTXAYB", args{"AGGTAB", "GXTXAYB", Lcs}, 0.61538464, false},
+		{"LCS : XMJYAUZ/MZJAWXU", args{"XMJYAUZ", "MZJAWXU", Lcs}, 0.5714286, false},
+		{"LCS : CRATE/TRACE", args{"CRATE", "TRACE", Lcs}, 0.6, false},
+		{"LCS : MARTHA/MARHTA", args{"MARTHA", "MARHTA", Lcs}, 0.8333333, false},
+		{"LCS : DIXON/DICKSONX", args{"DIXON", "DICKSONX", Lcs}, 0.61538464, false},
+		{"LCS : jellyfish/smellyfish", args{"jellyfish", "smellyfish", Lcs}, 0.84210527, false},
+		{"Lcs : こにんち/こんにちは", args{"こにんち", "こんにちは", Lcs}, 0.6666667, false}, // "Hello" in Japanese
+		{"Lcs : 🙂😄🙂😄/😄🙂😄🙂", args{"🙂😄🙂😄", "😄🙂😄🙂", Lcs}, 0.75, false},
+		{"LCS : abc/xyz", args{"abc", "xyz", Lcs}, 0.0, false},
+		{"LCS : hello/world", args{"hello", "world", Lcs}, 0.2, false},
 
 		// Hamming method
 		{"Hamming : First arg empty", args{"", "abcde", Hamming}, 0.0, true},
